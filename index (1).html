@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Khảo sát hành vi mua hàng trên nền tảng giao đồ ăn trực tuyến</title>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem; color: #333; }
+</style>
+</head>
+<body>
+<p>Đang mở khảo sát…</p>
+<script>
+  // Bốn form Study 3. Mỗi người được chuyển ngẫu nhiên tới một form, xác suất bằng nhau.
+  // Muốn dồn người vào ô còn thiếu: tăng "weight" của ô đó, hoặc đặt 0 để tạm đóng một ô.
+  var forms = [
+    { code: "A", weight: 1, url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAVOzjKNUQ0M1TVlKNlo4N0JJVTY5N0NHWlVJSFUzWS4u" },
+    { code: "B", weight: 1, url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAVOzjKNUNkQwUE5GTkQwMkwwRTNHSlE3NENEOVVYNy4u" },
+    { code: "C", weight: 1, url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAVOzjKNUMjhJNTJMT080S1pPMklVV01CVUpLV0I5US4u" },
+    { code: "D", weight: 1, url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAVOzjKNUNlc2QzU5STY5N09PNVg0RTNVQ05RRDI1Vy4u" }
+  ];
+
+  var total = 0;
+  for (var i = 0; i < forms.length; i++) total += forms[i].weight;
+
+  // Dùng bộ sinh số ngẫu nhiên của trình duyệt (crypto), không phụ thuộc thời gian mở link.
+  var buf = new Uint32Array(1);
+  (window.crypto || window.msCrypto).getRandomValues(buf);
+  var r = (buf[0] / 4294967296) * total;
+
+  var chosen = forms[forms.length - 1];
+  for (var j = 0; j < forms.length; j++) {
+    if (r < forms[j].weight) { chosen = forms[j]; break; }
+    r -= forms[j].weight;
+  }
+  window.location.replace(chosen.url);
+</script>
+<noscript>Vui lòng bật JavaScript để mở khảo sát.</noscript>
+</body>
+</html>
